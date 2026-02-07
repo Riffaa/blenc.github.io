@@ -1,0 +1,186 @@
+/* BLNC BROADCAST TOOL - M7 WORLD CHAMPIONSHIP STYLE */
+
+@font-face {
+    font-family: 'Bebas Neue';
+    src: url('Assets/Font/BebasNeue-Regular.otf') format('truetype');
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+
+:root {
+    --m7-purple-dark: #0d041a;
+    --m7-purple-light: #1a0b35;
+    --m7-gold: #d4af37;
+    --m7-blue: #00d2ff;
+    --m7-red: #ff004c;
+    --galaxy-gradient: linear-gradient(180deg, #0d041a 0%, #1a0b35 100%);
+}
+
+body {
+    font-family: 'Bebas Neue', sans-serif;
+    background-color: #121212;
+    color: white;
+    overflow: hidden; 
+    height: 100vh; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* === PREVIEW AREA (AREA HIJAU) === */
+.preview-wrapper {
+    flex: 0 0 500px; 
+    width: 100%;
+    background: #00ff00; 
+    border-bottom: 5px solid #333;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    overflow: hidden;
+}
+
+.overlay-container {
+    width: 1920px; 
+    height: 1080px;
+    background: transparent; 
+    position: relative;
+    transform: scale(0.45); /* Sesuaikan jika masih terlalu besar */
+    transform-origin: center center;
+    display: flex; 
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* === BROADCAST BAR === */
+.broadcast-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--galaxy-gradient);
+    border-top: 4px solid var(--m7-gold);
+    padding: 20px 40px 10px 40px;
+    gap: 15px;
+    box-shadow: 0 -15px 50px rgba(0,0,0,0.9);
+}
+
+/* === TEAM WINGS === */
+.side-wing { display: flex; flex-direction: column; gap: 8px; width: 680px; }
+.left-wing { align-items: flex-start; }
+.right-wing { align-items: flex-end; }
+
+.bans-row { 
+    display: flex; 
+    gap: 6px; 
+    padding: 5px; 
+    background: rgba(0,0,0,0.5); 
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.ban-box { width: 55px; height: 55px; background: #000; border: 1px solid #444; overflow: hidden; }
+.ban-box div img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(0.6); }
+
+.picks-row { display: flex; gap: 6px; }
+
+.hero-card {
+    width: 130px; 
+    height: 200px;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.blue-team .hero-card { border-bottom: 5px solid var(--m7-blue); }
+.red-team .hero-card { border-bottom: 5px solid var(--m7-red); }
+
+.card-img-container { width: 100%; height: 100%; }
+.card-img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+.player-name {
+    position: absolute; bottom: 0; width: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,0.95));
+    color: white; text-align: center; padding: 10px 0; font-size: 14px; font-weight: bold;
+}
+
+/* === CENTER CONSOLE (FIXED SIMETRIS) === */
+.center-console {
+    width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.match-title { font-size: 20px; color: var(--m7-gold); margin-bottom: 5px; }
+
+.center-white {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--m7-gold);
+    border-right: 3px solid var(--m7-gold);
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.team-side-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.timer-container { width: 100px; display: flex; justify-content: center; }
+
+.t-logo { width: 70px; height: 70px; object-fit: contain; }
+.t-name {
+    font-size: 20px; font-weight: 900; color: #fff;
+    width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.timer-strip { background: var(--m7-gold); padding: 5px 15px; border-radius: 2px; }
+.timer-val { color: #000; font-size: 32px; font-weight: 900; }
+
+/* === SPONSOR BAR === */
+.sponsor-footer-row {
+    width: 100%;
+    height: 60px;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    border-top: 2px solid #222;
+}
+
+.sp-item { height: 35px; object-fit: contain; }
+
+/* === PANEL OPERATOR (TETAP) === */
+.dashboard-panel { flex: 1; background: #1a1a1a; padding: 15px; display: flex; flex-direction: column; overflow: hidden; border-top: 2px solid #333; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.panel-body { display: flex; gap: 10px; flex: 1; overflow: hidden; }
+.control-column { background: #232323; padding: 10px; border-radius: 5px; flex: 1; overflow-y: auto; }
+.main-input, .pick-row input { width: 100%; padding: 6px; background: #333; border: 1px solid #444; color: white; margin-bottom: 4px; font-size: 13px; }
+.pick-row { display: flex; gap: 4px; position: relative; }
+/* --- Cari class .dropdown-list dan UBAH menjadi seperti ini --- */
+.dropdown-list { 
+    position: absolute; 
+    top: 100%; /* UBAH DARI bottom: 100% JADI top: 100% AGAR MUNCUL KE BAWAH */
+    left: 0; 
+    width: 100%; 
+    background: #fff; 
+    color: #000; 
+    z-index: 999; /* Naikkan z-index agar menimpa elemen lain */
+    max-height: 200px; 
+    overflow-y: auto;
+    border: 1px solid #ccc; /* Tambahan border agar terlihat jelas */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3); /* Tambahan bayangan */
+}
+
+/* --- TAMBAHKAN class baru ini di style.css --- */
+.input-wrap {
+    position: relative; /* Penting! Agar dropdown menempel pada input ini */
+    width: 100%;
+    flex: 1; /* Agar mengisi ruang kosong di flex container */
+}
+.dropdown-item { padding: 5px; cursor: pointer; border-bottom: 1px solid #ddd; }

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M7 World Championship - Draft Pick Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="preview-wrapper">
+        <div class="overlay-container" id="capture-area">
+            
+            <div class="broadcast-footer">
+                
+                <div class="side-wing left-wing blue-team">
+                    <div class="bans-row">
+                        <div class="ban-box"><div id="image-display-6"></div></div>
+                        <div class="ban-box"><div id="image-display-7"></div></div>
+                        <div class="ban-box"><div id="image-display-8"></div></div>
+                        <div class="ban-box"><div id="image-display-9"></div></div>
+                        <div class="ban-box"><div id="image-display-10"></div></div>
+                    </div>
+                    <div class="picks-row">
+                        <div class="hero-card"><div class="card-img-container" id="image-display-1"></div><div class="player-name" id="output1">PLAYER 1</div></div>
+                        <div class="hero-card"><div class="card-img-container" id="image-display-2"></div><div class="player-name" id="output2">PLAYER 2</div></div>
+                        <div class="hero-card"><div class="card-img-container" id="image-display-3"></div><div class="player-name" id="output3">PLAYER 3</div></div>
+                        <div class="hero-card"><div class="card-img-container" id="image-display-4"></div><div class="player-name" id="output4">PLAYER 4</div></div>
+                        <div class="hero-card"><div class="card-img-container" id="image-display-5"></div><div class="player-name" id="output5">PLAYER 5</div></div>
+                    </div>
+                </div>
+
+                <div class="center-console">
+                    <div class="match-title" id="matchTitleDisplay">M7 WORLD CHAMPIONSHIP</div>
+                    <div class="center-white">
+                        <div class="team-side-box">
+                            <img id="image1" src="Assets/Other/ban.png" class="t-logo">
+                            <div class="t-name" id="teamNameDisplay1">BLUE TEAM</div>
+                        </div>
+
+                        <div class="timer-container">
+                            <div class="timer-strip">
+                                <div class="timer-val" id="timer">0:60</div>
+                            </div>
+                        </div>
+
+                        <div class="team-side-box">
+                            <img id="image2" src="Assets/Other/ban.png" class="t-logo">
+                            <div class="t-name" id="teamNameDisplay2">RED TEAM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side-wing right-wing red-team">
+                    <div class="bans-row">
+                        <div class="ban-box"><div id="image-display-14"></div></div>
+                        <div class="ban-box"><div id="image-display-15"></div></div>
+                        <div class="ban-box"><div id="image-display-16"></div></div>
+                        <div class="ban-box"><div id="image-display-17"></div></div>
+                        <div class="ban-box"><div id="image-display-18"></div></div>
+                    </div>
+                    <div class="picks-row">
+                        <div class="hero-card"><div class="card-img-container" id="image-display-11"></div><div class="player-name" id="output6">PLAYER 6</div></div>
+                        <div class="hero-card"><div class="card-img-container" id="image-display-12"></div><div class="player-name" id="output7">PLAYER 7</div></div>
+                        <div class="hero-card"><div class="card-img-container" id="image-display-13"></div><div class="player-name" id="output8">PLAYER 8</div></div>
+                        <div class="hero-card"><div class="card-img-container" id="image-display-14"></div><div class="player-name" id="output9">PLAYER 9</div></div>
+                        <div class="hero-card"><div class="card-img-container" id="image-display-15"></div><div class="player-name" id="output10">PLAYER 10</div></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="sponsor-footer-row">
+                <img src="Assets/Other/sponsor1.png" class="sp-item" onerror="this.src='https://via.placeholder.com/150x50?text=Sponsor+1'">
+                <img src="Assets/Other/sponsor2.png" class="sp-item" onerror="this.src='https://via.placeholder.com/150x50?text=Sponsor+2'">
+                <img src="Assets/Other/sponsor3.png" class="sp-item" onerror="this.src='https://via.placeholder.com/150x50?text=Sponsor+3'">
+                <img src="Assets/Other/sponsor4.png" class="sp-item" onerror="this.src='https://via.placeholder.com/150x50?text=Sponsor+4'">
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-panel">
+        <div class="panel-header">
+            <h2>🎛️ M7 DRAFT OPERATOR</h2>
+            <div class="global-controls">
+                <button onclick="startTimer()" style="background:#2ecc71; color:white;">▶ START</button>
+                <button onclick="stopTimer()" style="background:#e74c3c; color:white;">⏹ STOP</button>
+                <button onclick="reset()" style="background:#f1c40f;">↺ RESET</button>
+                <button onclick="nextPhase()" style="background:#3498db; color:white;">NEXT PHASE ⏩</button>
+                <button onclick="switchAll()" style="background:#9b59b6; color:white;">⇄ SWITCH</button>
+                <button onclick="resetAllDropdowns()" style="background:#7f8c8d; color:white;">🗑 CLEAR</button>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="control-column blue-ctrl">
+                <h3>🔵 BLUE SIDE</h3>
+                <div class="team-meta-box">
+                    <input type="text" id="team1" placeholder="Team Name" oninput="updateTeamName()" class="main-input">
+                    <input type="file" id="file1" onchange="loadImage(event, 'image1')">
+                </div>
+                <h4>BANS</h4>
+                <div class="search-group">
+                    <div class="input-wrap"><input id="search-6" oninput="filterDropdown(6)" placeholder="Ban 1"><div id="dropdown-items-6" class="dropdown-list"></div></div>
+                    <div class="input-wrap"><input id="search-7" oninput="filterDropdown(7)" placeholder="Ban 2"><div id="dropdown-items-7" class="dropdown-list"></div></div>
+                    <div class="input-wrap"><input id="search-8" oninput="filterDropdown(8)" placeholder="Ban 3"><div id="dropdown-items-8" class="dropdown-list"></div></div>
+                </div>
+                <h4>PICKS</h4>
+                <div class="pick-row"><input id="input1" oninput="updateOutput()" placeholder="Player 1"><input id="search-1" oninput="filterDropdown(1)" placeholder="Hero"><div id="dropdown-items-1" class="dropdown-list"></div></div>
+                <div class="pick-row"><input id="input2" oninput="updateOutput()" placeholder="Player 2"><input id="search-2" oninput="filterDropdown(2)" placeholder="Hero"><div id="dropdown-items-2" class="dropdown-list"></div></div>
+                <div class="pick-row"><input id="input3" oninput="updateOutput()" placeholder="Player 3"><input id="search-3" oninput="filterDropdown(3)" placeholder="Hero"><div id="dropdown-items-3" class="dropdown-list"></div></div>
+                <div class="pick-row"><input id="input4" oninput="updateOutput()" placeholder="Player 4"><input id="search-4" oninput="filterDropdown(4)" placeholder="Hero"><div id="dropdown-items-4" class="dropdown-list"></div></div>
+                <div class="pick-row"><input id="input5" oninput="updateOutput()" placeholder="Player 5"><input id="search-5" oninput="filterDropdown(5)" placeholder="Hero"><div id="dropdown-items-5" class="dropdown-list"></div></div>
+            </div>
+
+            <div class="control-column mid-ctrl">
+                <h3>🏆 MATCH INFO</h3>
+                <input type="text" id="tournamentnamemid" placeholder="Match Title" oninput="updateOutput()" class="main-input">
+            </div>
+
+            <div class="control-column red-ctrl">
+                <h3>🔴 RED SIDE</h3>
+                <div class="team-meta-box">
+                    <input type="text" id="team2" placeholder="Team Name" oninput="updateTeamName()" class="main-input">
+                    <input type="file" id="file2" onchange="loadImage(event, 'image2')">
+                </div>
+                <h4>BANS</h4>
+                <div class="search-group">
+                    <div class="input-wrap"><input id="search-14" oninput="filterDropdown(14)" placeholder="Ban 1"><div id="dropdown-items-14" class="dropdown-list"></div></div>
+                    <div class="input-wrap"><input id="search-15" oninput="filterDropdown(15)" placeholder="Ban 2"><div id="dropdown-items-15" class="dropdown-list"></div></div>
+                    <div class="input-wrap"><input id="search-16" oninput="filterDropdown(16)" placeholder="Ban 3"><div id="dropdown-items-16" class="dropdown-list"></div></div>
+                </div>
+                <h4>PICKS</h4>
+                <div class="pick-row"><input id="input6" oninput="updateOutput()" placeholder="Player 6"><input id="search-9" oninput="filterDropdown(9)" placeholder="Hero"><div id="dropdown-items-9" class="dropdown-list"></div></div>
+                <div class="pick-row"><input id="input7" oninput="updateOutput()" placeholder="Player 7"><input id="search-10" oninput="filterDropdown(10)" placeholder="Hero"><div id="dropdown-items-10" class="dropdown-list"></div></div>
+                <div class="pick-row"><input id="input8" oninput="updateOutput()" placeholder="Player 8"><input id="search-11" oninput="filterDropdown(11)" placeholder="Hero"><div id="dropdown-items-11" class="dropdown-list"></div></div>
+                <div class="pick-row"><input id="input9" oninput="updateOutput()" placeholder="Player 9"><input id="search-12" oninput="filterDropdown(12)" placeholder="Hero"><div id="dropdown-items-12" class="dropdown-list"></div></div>
+                <div class="pick-row"><input id="input10" oninput="updateOutput()" placeholder="Player 10"><input id="search-13" oninput="filterDropdown(13)" placeholder="Hero"><div id="dropdown-items-13" class="dropdown-list"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
